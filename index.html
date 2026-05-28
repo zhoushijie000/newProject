@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>别让领导看见</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="game-shell">
+    <section class="play-area" aria-label="别让领导看见游戏区域">
+      <canvas id="gameCanvas" width="960" height="540"></canvas>
+      <div id="actionSkillBar" class="action-skill-bar" aria-label="本局技能栏"></div>
+
+      <div id="titleScreen" class="modal-panel">
+        <div class="modal-card">
+          <p class="eyebrow">像素办公室生存</p>
+          <h1>别让领导看见</h1>
+          <p class="modal-copy">工位安静，目光游走。有人假装忙碌，有人在键盘背后寻找一点点自由。</p>
+          <div class="menu-grid menu-grid-three">
+            <button id="startButton" class="primary-button">开始摸鱼</button>
+            <button id="upgradeButton" class="secondary-button">人物升级</button>
+            <button id="configButton" class="secondary-button">配置中心</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="talentScreen" class="modal-panel hidden">
+        <div class="modal-card wide-card">
+          <p class="eyebrow">开局天赋</p>
+          <h2>选择今天的人设</h2>
+          <div id="talentList" class="choice-list"></div>
+          <div class="menu-grid">
+            <button id="rerollTalentsButton" class="secondary-button">重新随机</button>
+            <button id="backFromTalentsButton" class="secondary-button">返回</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="choiceScreen" class="modal-panel hidden">
+        <div class="modal-card wide-card">
+          <p id="choiceEyebrow" class="eyebrow">机会事件</p>
+          <h2 id="choiceTitle">办公室选择题</h2>
+          <p id="choiceSubtitle" class="modal-copy"></p>
+          <div id="choiceList" class="choice-list"></div>
+        </div>
+      </div>
+
+      <div id="gameOverScreen" class="modal-panel hidden">
+        <div class="modal-card">
+          <p class="eyebrow">本局结算</p>
+          <h2 id="gameOverTitle">游戏结束</h2>
+          <p id="gameOverReason" class="modal-copy"></p>
+          <div class="result-grid">
+            <div>
+              <strong id="finalScore">0</strong>
+              <span>摸鱼分数</span>
+            </div>
+            <div>
+              <strong id="earnedPoints">0</strong>
+              <span>新增摸鱼点</span>
+            </div>
+          </div>
+          <div class="menu-grid">
+            <button id="restartButton" class="primary-button">再来一局</button>
+            <button id="upgradeFromOverButton" class="secondary-button">去升级</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="upgradeScreen" class="modal-panel hidden">
+        <div class="modal-card upgrade-card">
+          <p class="eyebrow">摸鱼点：<span id="metaPoints">0</span> ｜最高职级：<span id="careerRankText">P0</span></p>
+          <h2>人物升级</h2>
+          <section class="career-section">
+            <div class="career-summary">
+              <strong id="careerSummaryText">P0 实习摸鱼员</strong>
+              <span id="nextCareerText">距离 P1 还差 1000 分</span>
+            </div>
+            <div id="careerList" class="career-list"></div>
+          </section>
+          <section class="career-section">
+            <div class="section-title">职级技能</div>
+            <div id="skillList" class="skill-list"></div>
+          </section>
+          <div id="upgradeList" class="upgrade-list"></div>
+          <div class="menu-grid">
+            <button id="backToMenuButton" class="secondary-button">返回</button>
+            <button id="startFromUpgradeButton" class="primary-button">开始新局</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <aside class="hud-panel">
+      <div class="brand-row">
+        <span class="brand-dot"></span>
+        <div>
+          <p>摸鱼监控台</p>
+          <strong id="statusText">待命</strong>
+        </div>
+      </div>
+
+      <div class="stat-stack">
+        <div class="stat-card">
+          <span>分数</span>
+          <strong id="scoreText">0</strong>
+        </div>
+        <div class="stat-card">
+          <span>工资</span>
+          <strong id="salaryText">0</strong>
+        </div>
+        <div class="stat-card">
+          <span>被抓</span>
+          <strong id="caughtText">0 / 2</strong>
+        </div>
+        <div class="stat-card warning">
+          <span>连续工作</span>
+          <strong id="workTimerText">0.0s</strong>
+        </div>
+        <div class="stat-card">
+          <span>职级</span>
+          <strong id="rankText">P0</strong>
+        </div>
+        <div class="stat-card">
+          <span id="specialLabel">天赋</span>
+          <strong id="specialText">未选</strong>
+        </div>
+      </div>
+
+      <button id="toggleFishButton" class="mode-button" disabled>
+        <span id="modeIcon">💼</span>
+        <strong id="modeText">开始后可切换</strong>
+      </button>
+
+      <button id="bathroomButton" class="bathroom-button" disabled>
+        <span>厕</span>
+        <strong>上厕所</strong>
+      </button>
+
+      <button id="skillButton" class="skill-button" disabled>
+        <span id="skillIcon">★</span>
+        <strong id="skillText">未选择技能</strong>
+      </button>
+
+      <section class="meter-block">
+        <div class="meter-head">
+          <span id="meterLabel">暴露风险</span>
+          <strong id="riskText">0%</strong>
+        </div>
+        <div class="meter-track">
+          <div id="riskFill" class="meter-fill"></div>
+        </div>
+      </section>
+
+      <section class="shop-block">
+        <div class="shop-head">
+          <div>
+            <span>机会事件</span>
+            <strong id="shopTimerText">刷新中</strong>
+          </div>
+          <button id="manualRefreshButton" class="icon-button hidden-control" title="旧商店按钮" disabled>↻</button>
+        </div>
+        <div id="shopList" class="shop-list"></div>
+      </section>
+
+      <section class="event-log">
+        <span>办公室广播</span>
+        <div id="logList" class="log-list"></div>
+      </section>
+    </aside>
+  </main>
+
+  <section id="configScreen" class="config-screen hidden" aria-label="游戏配置中心">
+    <header class="config-header">
+      <div>
+        <p class="eyebrow">游戏数据管理</p>
+        <h2>配置中心</h2>
+      </div>
+      <div class="config-actions">
+        <button id="resetConfigButton" class="secondary-button" type="button">恢复默认</button>
+        <button id="closeConfigButton" class="primary-button" type="button">返回游戏</button>
+      </div>
+    </header>
+    <div class="config-workbench">
+      <nav id="configTabs" class="config-tabs" aria-label="配置分类">
+        <button class="config-tab active" type="button" data-config-category="personas">人设</button>
+        <button class="config-tab" type="button" data-config-category="attributes">属性</button>
+        <button class="config-tab" type="button" data-config-category="items">道具</button>
+        <button class="config-tab" type="button" data-config-category="actionSkills">局内技能</button>
+        <button class="config-tab" type="button" data-config-category="careerSkills">职级技能</button>
+        <button class="config-tab" type="button" data-config-category="events">事件</button>
+      </nav>
+      <section class="config-list-pane">
+        <div class="config-pane-head">
+          <strong id="configCategoryTitle">人设</strong>
+          <button id="addConfigItemButton" class="primary-button compact-button" type="button">新增</button>
+        </div>
+        <div id="configList" class="config-list"></div>
+      </section>
+      <form id="configForm" class="config-editor">
+        <div class="config-pane-head">
+          <strong id="configEditTitle">新增人设</strong>
+          <button id="deleteConfigItemButton" class="danger-button compact-button" type="button">删除</button>
+        </div>
+        <div id="configFields" class="config-fields"></div>
+        <button class="primary-button config-save-button" type="submit">保存配置</button>
+      </form>
+    </div>
+  </section>
+
+  <script src="config.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
