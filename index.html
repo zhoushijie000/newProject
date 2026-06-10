@@ -19,7 +19,7 @@
           <p class="modal-copy">工位安静，目光游走。有人假装忙碌，有人在键盘背后寻找一点点自由。</p>
           <div class="menu-grid menu-grid-three">
             <button id="startButton" class="primary-button">开始摸鱼</button>
-            <button id="upgradeButton" class="secondary-button">人物升级</button>
+            <button id="upgradeButton" class="secondary-button hidden-control">人物升级</button>
             <button id="configButton" class="secondary-button">配置中心</button>
           </div>
         </div>
@@ -63,7 +63,7 @@
           </div>
           <div class="menu-grid">
             <button id="restartButton" class="primary-button">再来一局</button>
-            <button id="upgradeFromOverButton" class="secondary-button">去升级</button>
+            <button id="upgradeFromOverButton" class="secondary-button hidden-control">去升级</button>
           </div>
         </div>
       </div>
@@ -90,11 +90,9 @@
           </div>
         </div>
       </div>
-    </section>
 
-    <aside class="hud-panel">
+      <aside class="hud-panel">
       <div class="brand-row">
-        <span class="brand-dot"></span>
         <div>
           <p>摸鱼监控台</p>
           <strong id="statusText">待命</strong>
@@ -110,38 +108,49 @@
           <span>工资</span>
           <strong id="salaryText">0</strong>
         </div>
-        <div class="stat-card">
+        <div class="stat-card danger-stat">
           <span>被抓</span>
-          <strong id="caughtText">0 / 2</strong>
+          <strong id="caughtText">0 / 3</strong>
         </div>
         <div class="stat-card warning">
           <span>连续工作</span>
           <strong id="workTimerText">0.0s</strong>
         </div>
         <div class="stat-card">
+          <span>天数</span>
+          <strong id="dayText">第1天</strong>
+        </div>
+        <div class="stat-card warning">
+          <span>下班倒计时</span>
+          <strong id="shiftText">100s</strong>
+        </div>
+        <div class="stat-card hidden-control">
           <span>职级</span>
           <strong id="rankText">P0</strong>
         </div>
-        <div class="stat-card">
-          <span id="specialLabel">天赋</span>
-          <strong id="specialText">未选</strong>
+        <div class="stat-card status-stat">
+          <span id="specialLabel">状态</span>
+          <strong id="specialText">待开始</strong>
         </div>
       </div>
 
-      <button id="toggleFishButton" class="mode-button" disabled>
-        <span id="modeIcon">💼</span>
-        <strong id="modeText">开始后可切换</strong>
-      </button>
+      <div class="primary-actions">
+        <button id="toggleFishButton" class="mode-button" disabled>
+          <span id="modeIcon">💼</span>
+          <strong id="modeText">开始后可切换</strong>
+          <small id="modeSwitchText">切换</small>
+        </button>
 
-      <button id="bathroomButton" class="bathroom-button" disabled>
-        <span>厕</span>
-        <strong>上厕所</strong>
-      </button>
+        <button id="bathroomButton" class="bathroom-button hidden-control" disabled aria-hidden="true">
+          <span>厕</span>
+          <strong>上厕所</strong>
+        </button>
 
-      <button id="skillButton" class="skill-button" disabled>
-        <span id="skillIcon">★</span>
-        <strong id="skillText">未选择技能</strong>
-      </button>
+        <button id="skillButton" class="skill-button" disabled>
+          <span id="skillIcon">★</span>
+          <strong id="skillText">未选择技能</strong>
+        </button>
+      </div>
 
       <section class="meter-block">
         <div class="meter-head">
@@ -168,7 +177,8 @@
         <span>办公室广播</span>
         <div id="logList" class="log-list"></div>
       </section>
-    </aside>
+      </aside>
+    </section>
   </main>
 
   <section id="configScreen" class="config-screen hidden" aria-label="游戏配置中心">
